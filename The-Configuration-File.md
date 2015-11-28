@@ -7,7 +7,6 @@ Here are some of the features of the configuration file:
 | defuzMappings      | The FCL specification mentions 5 Methods: RM, LM, CoG, CoA, and CoGS. <br> It is clearly mixed-case in the specification but other libraries accept all caps.  For instance, JFuzzyLogic uses all caps ("COG" instead of "CoG"). Each defuzzification method is configurable to other spellings |
 
 An Example File:
-// These are parser settings
 
 parser {
 
