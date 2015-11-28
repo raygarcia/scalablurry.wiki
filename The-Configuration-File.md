@@ -15,7 +15,7 @@
 ``` HOCON
 parser {
 ```
-<a id="fclComment"></a>
+<a name="fclComment"></a>
 ``` HOCON
   // Comments:
   // The FCL specification does not specify the
@@ -30,7 +30,7 @@ parser {
     multiLineEnd = """*/"""
   }
 ```
-<a id="defuzMappings"></a>
+<a name="defuzMappings"></a>
 ``` HOCON
   defuzMappings {
     // The standard uses the following case (mixed case for some):
@@ -52,21 +52,21 @@ parser {
     }
   }
 ```
-<a id="emfMappings"></a>
+<a name="emfMappings"></a>
 ``` HOCON
   // Extended membership function (emf) mappings
   // Primarily used to set up compatibility with
   // other fuzzy logic libraries
   emfMappings {
 ```
-<a id="defuzMappings"></a>
+<a name="defuzMappings"></a>
 ``` HOCON
     // number of points for membership function estimation
     // like guassian, generized bell, and sigmoidal.
     // The idea is that a table lookup is faster than func calling
     numOfEstimationPoints =25
 ```
-<a id="commonEmfs"></a>
+<a name="commonEmfs"></a>
 ``` HOCON
     # Triangular: triangular min mid max
     # Trapetzoidal: trapetzoidal min midLow midHigh max
@@ -74,19 +74,19 @@ parser {
     # Generalized bell: generalizedBell a b mean
     # Sigmoidal: sigmoidal gain center
 ```
-<a id="Triangular"></a>
+<a name="Triangular"></a>
 ``` HOCON
     Triangular {
       token = triangular
     }
 ```
-<a id="Trapetzoidal"></a>
+<a name="Trapetzoidal"></a>
 ``` HOCON
     Trapetzoidal {
       token = trapetzoidal
     }
 ```
-<a id="Gaussian"></a>
+<a name="Gaussian"></a>
 ``` HOCON
     Gaussian {
       token = gaussian  // string used in fcl
@@ -96,7 +96,7 @@ parser {
       sdCount = 3
     }
 ```
-<a id="GeneralizedBell"></a>
+<a name="GeneralizedBell"></a>
 ``` HOCON
     GeneralizedBell {
       token = generalizedBell  // string used in fcl
@@ -106,7 +106,7 @@ parser {
       limitPrecision = 0.01
     }
 ```
-<a id="Sigmoidal"></a>
+<a name="Sigmoidal"></a>
 ``` HOCON
     Sigmoidal {
       token = sigmoidal  // string used in fcl
@@ -117,7 +117,7 @@ parser {
 
   }
 ```
-<a id="plotPoints"></a>
+<a name="plotPoints"></a>
 ``` HOCON
   plotting {
     plotPoints = 100 // the number of points used when plotting over a range
