@@ -1,4 +1,4 @@
-Here are some of the features of the configuration file:
+# Here are some of the features of the configuration file:
 
 | Configuration Key  |                       How Scalablurry Uses It                                   |
 | :----------------: | :------------------------------------------------------------------------------ |
@@ -6,8 +6,10 @@ Here are some of the features of the configuration file:
 | fclComment         | The FCL specification does not specify the the characters for single and multi-line comments.  However, other parts of the entire spec use the sequence " (* " ,  " *) ".  Here, you can specify the single and multi-line comment tokens. |
 | defuzMappings      | The FCL specification mentions 5 Methods: RM, LM, CoG, CoA, and CoGS. <br> It is clearly mixed-case in the specification but other libraries accept all caps.  For instance, JFuzzyLogic uses all caps ("COG" instead of "CoG"). Each defuzzification method is configurable to other spellings |
 | emfMappings        | Extended membership function (emf) mappings.  These are primarily used to set up compatibility with other fuzzy logic libraries |
-
-// These are parser settings
+| plotPoints         | The number of points used when plotting over a range.  Defaults to 100. |
+<br><br>
+---
+## A configuration file example
 ``` HOCON
 parser {
 
