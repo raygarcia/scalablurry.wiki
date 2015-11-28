@@ -1,7 +1,7 @@
 ### Welcome to the scalablurry wiki!
 
-* [Compatibility Notes](Compatibility.md) - Here you will find notes on why FCL files will not necessarily run on all libraries along with how scalablurry can be configured to match other libraries.
-* [Configuration](The-Configuration-File.md) - This covers how to configure scalablurry to parse various membership functions along with plotting and estimation settings.
+* [Compatibility Notes](Compatibility) - Here you will find notes on why FCL files will not necessarily run on all libraries along with how scalablurry can be configured to match other libraries.
+* [Configuration](The-Configuration-File) - This covers how to configure scalablurry to parse various membership functions along with plotting and estimation settings.
 
 
 
