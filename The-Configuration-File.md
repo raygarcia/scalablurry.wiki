@@ -5,10 +5,11 @@
 | *parser*           | *This is the parent key and every configuration key is nested inside of it.* |
 | fclComment         | The FCL specification does not specify the the characters for single and multi-line comments.  However, other parts of the entire spec use the sequence " (* " ,  " *) ".  Here, you can specify the single and multi-line comment tokens. |
 | defuzMappings      | The FCL specification mentions 5 Methods: RM, LM, CoG, CoA, and CoGS. <br> It is clearly mixed-case in the specification but other libraries accept all caps.  For instance, JFuzzyLogic uses all caps ("COG" instead of "CoG"). Each defuzzification method is configurable to other spellings |
-| emfMappings        | Extended membership function (emf) mappings.  These are primarily used to set up compatibility with other fuzzy logic libraries |
+| emfMappings        | Extended membership function (emf) mappings.  These are primarily used to set up compatibility with other fuzzy logic libraries.  The subKeys are  |
 | plotPoints         | The number of points used when plotting over a range.  Defaults to 100. |
 <br><br>
----
+
+***
 ## A configuration file example
 ``` HOCON
 parser {
@@ -27,7 +28,7 @@ parser {
   }
 
   defuzMappings {
-   // The standard uses the following case (mixed case for some):
+    // The standard uses the following case (mixed case for some):
     // "RM", "LM", CoG", "CoA", "CoGS"
     RM{
       token = RM
@@ -61,8 +62,12 @@ parser {
     # Generalized bell: generalizedBell a b mean
     # Sigmoidal: sigmoidal gain center
 
-    Triangular = triangular
-    Trapetzoidal = trapetzoidal // trapetzoidal
+    Triangular {
+      token = triangular
+    }
+    Trapetzoidal {
+      token = trapetzoidal
+    }
     Gaussian {
       token = gaussian  // string used in fcl
       // number of standard deviations from the mean
@@ -70,7 +75,6 @@ parser {
       // 3= 99.7%, 5 = 99.9999%
       sdCount = 3
     }
-
     GeneralizedBell {
       token = generalizedBell  // string used in fcl
       // how close should the min get to 0 (tails of the curve)
@@ -84,6 +88,7 @@ parser {
       // must be greater than 0.  If not, the range will be -inf to +inf
       limitPrecision = 0.01
     }
+
   }
   plotting {
     plotPoints = 100 // the number of points used when plotting over a range
