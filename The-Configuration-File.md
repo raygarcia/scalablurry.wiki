@@ -1,19 +1,22 @@
-# Here are some of the features of the configuration file:
+## Here are some of the features of the configuration file:
 
-| Configuration Key  |                       How Scalablurry Uses It                                   |
+| Configuration Key  |        How Scalablurry Uses It (please see the [example](#configExample))       |
 | :----------------: | :------------------------------------------------------------------------------ |
 | *parser*           | *This is the parent key and every configuration key is nested inside of it.* |
-| fclComment         | The FCL specification does not specify the the characters for single and multi-line comments.  However, other parts of the entire spec use the sequence " (* " ,  " *) ".  Here, you can specify the single and multi-line comment tokens. |
-| defuzMappings      | The FCL specification mentions 5 Methods: RM, LM, CoG, CoA, and CoGS. <br> It is clearly mixed-case in the specification but other libraries accept all caps.  For instance, JFuzzyLogic uses all caps ("COG" instead of "CoG"). Each defuzzification method is configurable to other spellings |
-| emfMappings        | Extended membership function (emf) mappings.  These are primarily used to set up compatibility with other fuzzy logic libraries.  The subKeys are  |
-| plotPoints         | The number of points used when plotting over a range.  Defaults to 100. |
+| [fclComment](#fclComment)         | The FCL specification does not specify the the characters for single and multi-line comments.  However, other parts of the entire spec use the sequence " (* " ,  " *) ".  Here, you can specify the single and multi-line comment tokens. |
+| [defuzMappings](#defuzMappings)      | The FCL specification mentions 5 Methods: RM, LM, CoG, CoA, and CoGS. <br> It is clearly mixed-case in the specification but other libraries accept all caps.  For instance, JFuzzyLogic uses all caps ("COG" instead of "CoG"). Each defuzzification method is configurable to other spellings |
+| [emfMappings](#emfMappings)        | Extended membership function (emf) mappings.  These are primarily used to set up compatibility with other fuzzy logic libraries. The [common emfs](#commonEmfs) are: [Triangular](#Triangular), [Trapetzoidal](#Trapetzoidal), [Gaussian](#Gaussian), [Generalized Bell](#GeneralizedBell), and [Sigmoidal](#Sigmoidal). The common subKeys are token (used by the fcl parser for identity) and limitPrecision (used to determine the range of interest for a function).  |
+| [plotPoints](#plotPoints)         | The number of points used when plotting over a range.  Defaults to 100. |
 <br><br>
 
 ***
+<a id="configExample"></a>
 ## A configuration file example
 ``` HOCON
 parser {
-
+```
+<a id="fclComment"></a>
+``` HOCON
   // Comments:
   // The FCL specification does not specify the
   // the characters for single and multi-line comments.
@@ -26,7 +29,9 @@ parser {
     multiLineBegin = """/*"""
     multiLineEnd = """*/"""
   }
-
+```
+<a id="defuzMappings"></a>
+``` HOCON
   defuzMappings {
     // The standard uses the following case (mixed case for some):
     // "RM", "LM", CoG", "CoA", "CoGS"
@@ -46,28 +51,43 @@ parser {
       token = CoGS
     }
   }
-
+```
+<a id="emfMappings"></a>
+``` HOCON
   // Extended membership function (emf) mappings
   // Primarily used to set up compatibility with
   // other fuzzy logic libraries
   emfMappings {
+```
+<a id="defuzMappings"></a>
+``` HOCON
     // number of points for membership function estimation
     // like guassian, generized bell, and sigmoidal.
     // The idea is that a table lookup is faster than func calling
     numOfEstimationPoints =25
-
+```
+<a id="commonEmfs"></a>
+``` HOCON
     # Triangular: triangular min mid max
     # Trapetzoidal: trapetzoidal min midLow midHigh max
     # Gaussian: gaussian mean stdev
     # Generalized bell: generalizedBell a b mean
     # Sigmoidal: sigmoidal gain center
-
+```
+<a id="Triangular"></a>
+``` HOCON
     Triangular {
       token = triangular
     }
+```
+<a id="Trapetzoidal"></a>
+``` HOCON
     Trapetzoidal {
       token = trapetzoidal
     }
+```
+<a id="Gaussian"></a>
+``` HOCON
     Gaussian {
       token = gaussian  // string used in fcl
       // number of standard deviations from the mean
@@ -75,6 +95,9 @@ parser {
       // 3= 99.7%, 5 = 99.9999%
       sdCount = 3
     }
+```
+<a id="GeneralizedBell"></a>
+``` HOCON
     GeneralizedBell {
       token = generalizedBell  // string used in fcl
       // how close should the min get to 0 (tails of the curve)
@@ -82,6 +105,9 @@ parser {
       // If not, the range will be -inf to +inf
       limitPrecision = 0.01
     }
+```
+<a id="Sigmoidal"></a>
+``` HOCON
     Sigmoidal {
       token = sigmoidal  // string used in fcl
       // how close should the min get to 0 and the max get to 1
@@ -90,8 +116,12 @@ parser {
     }
 
   }
+```
+<a id="plotPoints"></a>
+``` HOCON
   plotting {
     plotPoints = 100 // the number of points used when plotting over a range
   }
 }
 ```
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
