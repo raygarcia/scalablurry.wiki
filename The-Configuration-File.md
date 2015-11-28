@@ -8,7 +8,7 @@ Here are some of the features of the configuration file:
 | emfMappings        | Extended membership function (emf) mappings.  These are primarily used to set up compatibility with other fuzzy logic libraries |
 
 // These are parser settings
-''' HOCON
+``` HOCON
 parser {
 
   // Comments:
@@ -87,4 +87,4 @@ parser {
     plotPoints = 100 // the number of points used when plotting over a range
   }
 }
-'''
+```
