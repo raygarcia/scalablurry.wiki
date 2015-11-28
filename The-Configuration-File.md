@@ -10,7 +10,7 @@
 <br><br>
 
 ***
-<a id="configExample"></a>
+<a name="configExample"></a>
 ## A configuration file example
 ``` HOCON
 parser {
