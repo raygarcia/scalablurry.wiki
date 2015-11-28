@@ -8,7 +8,12 @@
 | [emfMappings](#emfMappings)        | Extended membership function (emf) mappings.  These are primarily used to set up compatibility with other fuzzy logic libraries. The [common emfs](#commonEmfs) are: [Triangular](#Triangular), [Trapetzoidal](#Trapetzoidal), [Gaussian](#Gaussian), [Generalized Bell](#GeneralizedBell), and [Sigmoidal](#Sigmoidal). The common subKeys are token (used by the fcl parser for identity) and limitPrecision (used to determine the range of interest for a function).  |
 | [plotPoints](#plotPoints)         | The number of points used when plotting over a range.  Defaults to 100. |
 <br><br>
-
+***
+## Here is how you use a custom configuration when overridding the built-in configuration:
+| Method                                | Syntax                                                                     |
+| :------------------------------------ | :------------------------------------------------------------------------- |
+| Using Activator                       | activator run -Dconfig.file=<*your config file*>                           |
+| Using an exported jar of this project | java -Dconfig.file=<*your config file*> -jar scalablurry-assembly-1.0.jar  |
 ***
 <a name="configExample"></a>
 ## A configuration file example
