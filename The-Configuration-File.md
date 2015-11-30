@@ -1,3 +1,10 @@
+<div class="footer">
+Created by Raymond Garcia, Ph.D. (ray@fathomdynamics.com) on 10/10/2015.<br>
+<p>The MIT License (MIT)<br>
+Copyright (c) 2015 Raymond Garcia
+</div>
+
+
 ## Here are some of the features of the configuration file:
 
 | Configuration Key  |        How Scalablurry Uses It (please see the [example](#configExample))       |
