@@ -34,9 +34,9 @@ Copyright (c) 2015 Raymond Garcia
 - [x] Multiple rule blocks
 - [x] n subconditions, n input variables (IF ...)
 - [X] n subconclusions, n output variables (THEN ...)
-- [ ] weighting factor (WITH)
+- [X] weighting factor (WITH)
     - [x] Constant value
-    - [ ] Set using a var
+    - [X] Set using a var
 
 ## Open Level language elements
 - [x] free input/output membership functions (e.g. Gaussian, exponential)
